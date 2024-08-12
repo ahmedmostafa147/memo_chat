@@ -8,7 +8,6 @@ import '../../screen/Home/home.dart';
 import '../../screen/New Chat Screen/chat_screen.dart';
 import '../../screen/Write Notes screen/write_notes_screen.dart';
 
-
 final router = GoRouter(
   routes: [
     GoRoute(
@@ -25,19 +24,18 @@ final router = GoRouter(
       builder: (context, state) => const RegisterScreen(),
     ),
     GoRoute(
-      path: '/notes',
-      builder: (context, state) =>  const HomeScreen(),
+      path: '/allNotes',
+      builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
-      path: '/create',
+      path: '/chatName',
       builder: (context, state) => const ChatNameScreen(),
     ),
     GoRoute(
-      path: '/chat',
+      path: '/writeNote',
       builder: (context, state) => const WriteNotesScreen(
-        nameChat: ''
-
-        ),
+        nameChat: "",
+      ),
     ),
   ],
 );

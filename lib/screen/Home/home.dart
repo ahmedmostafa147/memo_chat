@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:memo_chat/cubit/chats/chats_cubit.dart';
 import 'package:memo_chat/screen/Home/widgets/custom_app_bar.dart';
-import '../../cubit/Notes/notes_cubit.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -10,68 +10,115 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => NotesCubit()..checkUserStatus(),
-      child: BlocBuilder<NotesCubit, NotesState>(
+      create: (context) => ChatCubit()..checkUserStatus(),
+      child: BlocConsumer<ChatCubit, ChatsState>(
+        listener: (context, state) {
+          if (state is ChatAdded) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text('Chat added successfully')));
+          } else if (state is ChatUpdated) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text('Chat updated successfully')));
+          } else if (state is ChatDeleted) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text('Chat deleted successfully')));
+          } else if (state is ChatError) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text('Error: ${state.error}')));
+          }
+        },
         builder: (context, state) {
-          if (state is NoteInitial || state is NoteLoading) {
-            return const Scaffold(
-              appBar: CustomAppBar(title: 'Notes'),
-              body: Center(child: Text('Loading...')),
-            );
-          } else if (state is NoteLoaded ||
-              state is NoteAdded ||
-              state is NoteDeleted ||
-              state is NoteUpdated) {
-            return Scaffold(
-              appBar: const CustomAppBar(title: 'Notes'),
-              body: ListView.builder(
-                itemCount: (state is NoteLoaded ||
-                        state is NoteAdded ||
-                        state is NoteDeleted ||
-                        state is NoteUpdated)
-                    ? (state as dynamic).notes.length
-                    : 0,
-                itemBuilder: (context, index) {
-                  final notes =
-                      (state as dynamic).notes; // Accessing notes list
-                  return ListTile(
-                    title: Text(notes[index]),
-                    leading:
-                        Icon(Icons.note, color: Theme.of(context).primaryColor),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete),
-                      onPressed: () {
-                        context.read<NotesCubit>().deleteNoteAt(index);
-                      },
-                    ),
-                    onTap: () {
-                      // Handle note tap if needed
-                    },
-                  );
-                },
-              ),
-              floatingActionButton: FloatingActionButton(
-                onPressed: () {
-                  context.push("/create");
-                },
-                backgroundColor: Theme.of(context).primaryColor,
-                elevation: 2.0,
-                child: const Icon(Icons.add),
-              ),
-            );
-          } else if (state is NoteError) {
-            return Scaffold(
-              appBar: const CustomAppBar(title: 'Notes'),
-              body: Center(child: Text('Error: ${state.error}')),
-            );
+          if (state is ChatInitial || state is ChatLoading) {
+            return _buildLoadingScreen();
+          } else if (state is ChatLoaded || state is ChatAdded || state is ChatDeleted || state is ChatUpdated) {
+            final chats = (state as ChatLoaded).chats;
+            return chats.isEmpty
+                ? _buildEmptyChatsScreen(context)
+                : _buildChatListScreen(context, chats);
+          } else if (state is ChatError) {
+            return _buildErrorScreen(state);
           } else {
-            return const Scaffold(
-              appBar: CustomAppBar(title: 'Notes'),
-              body: Center(child: Text('Unknown State')),
-            );
+            return _buildUnknownStateScreen();
           }
         },
       ),
+    );
+  }
+
+  Scaffold _buildLoadingScreen() {
+    return const Scaffold(
+      appBar: CustomAppBar(title: 'Chats'),
+      body: Center(child: CircularProgressIndicator()),
+    );
+  }
+
+  Scaffold _buildEmptyChatsScreen(BuildContext context) {
+    return Scaffold(
+      appBar: const CustomAppBar(title: 'Chats'),
+      body: const Center(
+        child: Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Text(
+            'Welcome to Memo Chat\n\nWe are happy to have you here\n\nClick the floating action button below to create your first chat\n\nYou can also create an account to sync your chats across devices',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          context.push("/chatName");
+        },
+        backgroundColor: Theme.of(context).primaryColor,
+        elevation: 2.0,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+
+  Scaffold _buildChatListScreen(BuildContext context, List<String> chats) {
+    return Scaffold(
+      appBar: const CustomAppBar(title: 'Chats'),
+      body: ListView.builder(
+        itemCount: chats.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            title: Text(chats[index]),
+            leading: Icon(Icons.photo_camera_front_sharp,
+                color: Theme.of(context).primaryColor),
+            trailing: IconButton(
+              icon: const Icon(Icons.delete),
+              onPressed: () {
+                context.read<ChatCubit>().deleteChatAt(index);
+              },
+            ),
+            onTap: () {
+              context.push("/writeNote", extra: chats[index]);
+            },
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          context.push("/chatName");
+        },
+        backgroundColor: Theme.of(context).primaryColor,
+        elevation: 2.0,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+
+  Scaffold _buildErrorScreen(ChatError state) {
+    return Scaffold(
+      appBar: const CustomAppBar(title: 'Chats'),
+      body: Center(child: Text('Error: ${state.error}')),
+    );
+  }
+
+  Scaffold _buildUnknownStateScreen() {
+    return const Scaffold(
+      appBar: CustomAppBar(title: 'Chats'),
+      body: Center(child: Text('Unknown State')),
     );
   }
 }

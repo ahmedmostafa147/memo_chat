@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class AllNotes extends StatelessWidget {
-  const AllNotes({super.key});
+class AllChats extends StatelessWidget {
+  const AllChats({super.key});
 
   @override
   Widget build(BuildContext context) {

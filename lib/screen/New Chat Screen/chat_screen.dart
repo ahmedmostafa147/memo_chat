@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart'; // For navigation
-import '../../cubit/Notes/notes_cubit.dart';
+import '../../cubit/chats/chats_cubit.dart';
 
 class ChatNameScreen extends StatelessWidget {
   const ChatNameScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final TextEditingController _controller = TextEditingController();
+    final TextEditingController controller = TextEditingController();
 
     return Scaffold(
       appBar: AppBar(
@@ -19,26 +20,25 @@ class ChatNameScreen extends StatelessWidget {
         child: Column(
           children: [
             TextField(
-              controller: _controller,
-              decoration: InputDecoration(
+              controller: controller,
+              decoration: const InputDecoration(
                 labelText: 'Chat Name',
                 border: OutlineInputBorder(),
               ),
             ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                final chatName = _controller.text;
-                if (chatName.isNotEmpty) {
-                  // Navigate to WriteNotesScreen with the chat name
-                  context.read<NotesCubit>().saveChatAndNote(chatName, "");
-                  context.push('/chat', extra: chatName);
-                }
-              },
-              child: const Text('Save Chat'),
-            ),
+            SizedBox(height: 20.h),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          final chatName = controller.text;
+          if (chatName.isNotEmpty) {
+            context.read<ChatCubit>().saveChat(chatName);
+            context.push('/writeNote', extra: chatName);
+          }
+        },
+        child: const Icon(Icons.check),
       ),
     );
   }

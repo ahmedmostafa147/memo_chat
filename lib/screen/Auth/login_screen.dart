@@ -6,7 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:memo_chat/core/constant/all_images.dart';
 import 'package:memo_chat/core/theme/colors.dart';
-import 'package:memo_chat/cubit/user_cubit.dart';
+import 'package:memo_chat/cubit/auth/user_cubit.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

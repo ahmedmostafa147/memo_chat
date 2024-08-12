@@ -6,20 +6,24 @@ class SharedPrefsHelper {
 
   SharedPrefsHelper._internal();
 
-  final Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
+  SharedPreferences? _prefs;
+
+  Future<void> _initPrefs() async {
+    _prefs ??= await SharedPreferences.getInstance();
+  }
 
   Future<void> saveData(String key, String value) async {
-    final prefs = await _prefs;
-    prefs.setString(key, value);
+    await _initPrefs();
+    _prefs!.setString(key, value);
   }
 
   Future<String?> getData(String key) async {
-    final prefs = await _prefs;
-    return prefs.getString(key);
+    await _initPrefs();
+    return _prefs!.getString(key);
   }
 
   Future<void> clearData() async {
-    final prefs = await _prefs;
-    prefs.clear();
+    await _initPrefs();
+    _prefs!.clear();
   }
 }

@@ -40,7 +40,7 @@ class _NavBarState extends State<NavBar> {
           height: 20.h,
           color: ColorsManger.onPrimaryColor,
         ),
-        title: "Notes",
+        title: "Chats",
         activeColorPrimary: ColorsManger.primaryColor,
         inactiveColorPrimary: Colors.grey,
       ),
