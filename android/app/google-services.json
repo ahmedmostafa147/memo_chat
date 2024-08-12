@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "731809846545",
+    "project_id": "memo-chat-889c1",
+    "storage_bucket": "memo-chat-889c1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:731809846545:android:c9e903f43ef01e1aaba8b0",
+        "android_client_info": {
+          "package_name": "com.example.memo_chat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "731809846545-sni4dih7pkcibs1qp2oepgj51v3olnq0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.memo_chat",
+            "certificate_hash": "bea25731ee01c23a63e685a808e091cce225962f"
+          }
+        },
+        {
+          "client_id": "731809846545-ruk5s4vuelv7kvu0908fvah6frsc28bb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkAb68t3GQI7gzsUwIBxOjNRYE0zUv7GE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "731809846545-ruk5s4vuelv7kvu0908fvah6frsc28bb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

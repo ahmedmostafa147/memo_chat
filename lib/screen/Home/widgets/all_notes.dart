@@ -10,10 +10,16 @@ class AllNotes extends StatelessWidget {
       itemCount: 5,
       itemBuilder: (context, index) {
         return ListTile(
-          leading: const CircleAvatar(
-            child: Icon(Icons.person),
+          leading: Hero(
+            tag: 'chatAvatar_$index',
+            child: const CircleAvatar(
+              child: Icon(Icons.person),
+            ),
           ),
-          title: Text('Chat $index'),
+          title: Hero(
+            tag: 'chatTitle_$index',
+            child: Text('Chat $index'),
+          ),
           subtitle: const Text('Last message'),
           onTap: () {
             context.push('/chat', extra: 'Chat $index');

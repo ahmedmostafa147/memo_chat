@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:memo_chat/screen/home.dart';
-import 'package:memo_chat/screen/menu_screen.dart';
-import 'package:memo_chat/screen/search_screen.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:memo_chat/core/constant/all_images.dart';
+import 'package:memo_chat/core/theme/colors.dart';
+import '../screen/Menu%20Screen/menu_screen.dart';
+import '../screen/Search%20Screen/search_screen.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+
+import '../screen/Home/home.dart';
 
 class NavBar extends StatefulWidget {
   const NavBar({
@@ -29,21 +34,36 @@ class _NavBarState extends State<NavBar> {
   List<PersistentBottomNavBarItem> _navBarsItems() {
     return [
       PersistentBottomNavBarItem(
-        icon: const Icon(Icons.home),
-        title: "Home",
-        activeColorPrimary: Colors.blue,
+        icon: SvgPicture.asset(
+          Assets.imagesSvgsNotesSvgrepoCom,
+          width: 20.w,
+          height: 20.h,
+          color: ColorsManger.onPrimaryColor,
+        ),
+        title: "Notes",
+        activeColorPrimary: ColorsManger.primaryColor,
         inactiveColorPrimary: Colors.grey,
       ),
       PersistentBottomNavBarItem(
-        icon: const Icon(Icons.menu),
+        icon: SvgPicture.asset(
+          Assets.imagesSvgsMenuDotsSquareSvgrepoCom,
+          width: 20.w,
+          height: 20.h,
+          color: ColorsManger.onPrimaryColor,
+        ),
         title: "Menu",
-        activeColorPrimary: Colors.blue,
+        activeColorPrimary: ColorsManger.primaryColor,
         inactiveColorPrimary: Colors.grey,
       ),
       PersistentBottomNavBarItem(
-        icon: const Icon(Icons.search),
+        icon: SvgPicture.asset(
+          Assets.imagesSvgsSearchSvgrepoCom,
+          width: 20.w,
+          height: 20.h,
+          color: ColorsManger.onPrimaryColor,
+        ),
         title: "Search",
-        activeColorPrimary: Colors.blue,
+        activeColorPrimary: ColorsManger.primaryColor,
         inactiveColorPrimary: Colors.grey,
       ),
     ];
