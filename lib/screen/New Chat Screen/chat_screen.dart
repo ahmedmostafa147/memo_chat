@@ -1,44 +1,46 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../cubit/chats/chats_cubit.dart';
+import 'package:memo_chat/cubit/chats/chat_notes_cubit.dart';
+import 'package:go_router/go_router.dart';
 
 class ChatNameScreen extends StatelessWidget {
   const ChatNameScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final TextEditingController controller = TextEditingController();
+    final TextEditingController chatNameController = TextEditingController();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Create Chat'),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            TextField(
-              controller: controller,
-              decoration: const InputDecoration(
-                labelText: 'Chat Name',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            SizedBox(height: 20.h),
-          ],
+    return BlocProvider(
+      create: (context) => ChatNotesCubit(),
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Add a New Chat'),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          final chatName = controller.text;
-          if (chatName.isNotEmpty) {
-            context.read<ChatCubit>().saveChat(chatName);
-            context.push('/writeNote', extra: chatName);
-          }
-        },
-        child: const Icon(Icons.check),
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              TextField(
+                controller: chatNameController,
+                decoration: const InputDecoration(
+                  labelText: 'Chat Name',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16.0),
+              ElevatedButton(
+                onPressed: () {
+                  final chatName = chatNameController.text;
+                  if (chatName.isNotEmpty) {
+                    context.read<ChatNotesCubit>().saveChat(chatName);
+                    context.go('/chat/$chatName'); // Go to the WriteNotesScreen
+                  }
+                },
+                child: const Text('Create Chat'),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

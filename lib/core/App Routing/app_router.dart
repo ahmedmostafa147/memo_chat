@@ -24,7 +24,7 @@ final router = GoRouter(
       builder: (context, state) => const RegisterScreen(),
     ),
     GoRoute(
-      path: '/allNotes',
+      path: '/allChats',
       builder: (context, state) => const HomeScreen(),
     ),
     GoRoute(
@@ -34,7 +34,7 @@ final router = GoRouter(
     GoRoute(
       path: '/writeNote',
       builder: (context, state) => const WriteNotesScreen(
-        nameChat: "",
+         chatName: '',
       ),
     ),
   ],

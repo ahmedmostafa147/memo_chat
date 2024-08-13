@@ -6,7 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:memo_chat/core/constant/all_images.dart';
 import 'package:memo_chat/core/theme/colors.dart';
-import 'package:memo_chat/cubit/auth/user_cubit.dart';
+import 'package:memo_chat/cubit/auth/login/login_cubit.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -52,24 +52,24 @@ class _LoginScreenState extends State<LoginScreen> {
               obscureText: true,
             ),
             const SizedBox(height: 16.0),
-            BlocConsumer<UserCubit, UserState>(
+            BlocConsumer<LoginCubit, LoginState>(
               listener: (context, state) {
-                if (state is UserLoggedIn) {
+                if (state is LoginSuccess) {
                   context.push('/notes');
-                } else if (state is UserError) {
+                } else if (state is LoginFailure) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(state.error)),
                   );
                 }
               },
               builder: (context, state) {
-                if (state is UserLoading) {
+                if (state is LoginLoading) {
                   return const Center(child: CircularProgressIndicator());
                 }
 
                 return ElevatedButton(
                   onPressed: () {
-                    context.read<UserCubit>().loginUser(
+                    context.read<LoginCubit>().loginUser(
                           _emailController.text,
                           _passwordController.text,
                         );

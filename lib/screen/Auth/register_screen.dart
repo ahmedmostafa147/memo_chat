@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:memo_chat/cubit/auth/user_cubit.dart';
+import 'package:memo_chat/cubit/auth/register/register_cubit.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -37,24 +37,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
               obscureText: true,
             ),
             const SizedBox(height: 16.0),
-            BlocConsumer<UserCubit, UserState>(
+            BlocConsumer<RegisterCubit, RegisterState>(
               listener: (context, state) {
-                if (state is UserLoggedIn) {
+                if (state is RegisterSuccess) {
                   context.push('/notes');
-                } else if (state is UserError) {
+                } else if (state is RegisterFailure) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(state.error)),
                   );
                 }
               },
               builder: (context, state) {
-                if (state is UserLoading) {
+                if (state is RegisterLoading) {
                   return const Center(child: CircularProgressIndicator());
                 }
 
                 return ElevatedButton(
                   onPressed: () {
-                    context.read<UserCubit>().registerUser(
+                    context.read<RegisterCubit>().registerUser(
                           _emailController.text,
                           _passwordController.text,
                         );
