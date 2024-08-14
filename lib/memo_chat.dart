@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:memo_chat/core/App%20Routing/app_router.dart';
+import 'package:memo_chat/core/routing/app_router.dart';
 import 'package:memo_chat/core/theme/theme.dart';
 import 'package:memo_chat/cubit/auth/login/login_cubit.dart';
 import 'package:memo_chat/cubit/auth/register/register_cubit.dart';

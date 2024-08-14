@@ -9,6 +9,18 @@ class Assets {
   /// assets/images/svgs/arrow-ios-back-outline-svgrepo-com.svg
   static const String imagesSvgsArrowIosBackOutlineSvgrepoCom = "assets/images/svgs/arrow-ios-back-outline-svgrepo-com.svg";
 
+  /// Assets for imagesSvgsCameraAddSvgrepoCom
+  /// assets/images/svgs/camera-add-svgrepo-com.svg
+  static const String imagesSvgsCameraAddSvgrepoCom = "assets/images/svgs/camera-add-svgrepo-com.svg";
+
+  /// Assets for imagesSvgsDelete2SvgrepoCom
+  /// assets/images/svgs/delete-2-svgrepo-com.svg
+  static const String imagesSvgsDelete2SvgrepoCom = "assets/images/svgs/delete-2-svgrepo-com.svg";
+
+  /// Assets for imagesSvgsEdit4SvgrepoCom
+  /// assets/images/svgs/edit-4-svgrepo-com.svg
+  static const String imagesSvgsEdit4SvgrepoCom = "assets/images/svgs/edit-4-svgrepo-com.svg";
+
   /// Assets for imagesSvgsLogin2SvgrepoCom
   /// assets/images/svgs/login-2-svgrepo-com.svg
   static const String imagesSvgsLogin2SvgrepoCom = "assets/images/svgs/login-2-svgrepo-com.svg";
