@@ -2,15 +2,14 @@
 
 > Notes that feel like a chat: every topic is a conversation you write notes into.
 
-## Features
-- Each topic is a chat; notes are messages
-- Create, edit and delete chats and notes
-- Search across everything
-- Firebase sign-in and cloud sync
-- Arabic and English
+## What it does
+- Each topic is a chat, and notes are its messages, with the time on each one
+- Create, edit, delete and search chats
+- Notes are saved on the device
+- Account sign-in with Firebase Auth
 
-## Tech
-Flutter · Cubit · Firebase Auth & Firestore · go_router · easy_localization
+## Built with
+Flutter · Cubit · shared_preferences · Firebase Auth · go_router
 
 ## Run it
 ```bash
